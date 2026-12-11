@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ismail Elhariri portfolio</title>
+<meta name="claude:search" content="A bilingual English and Arabic personal portfolio website for an AI and automation engineer. Visitors read a short profile with a photo, work experience in payment reconciliation and regulatory reporting automation, skills, featured projects, education and contact links, and can switch the language. It looks like a bold one-page résumé site with a yellow hero band. Also called a personal site, online CV or developer portfolio.">
+<meta name="description" content="Ismail Sameh Elhariri, AI & Automation Engineer. RPA, n8n and LLM-based automation for payment reconciliation and regulatory reporting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#4f5a66,#a7b1bc);
+--line:light-dark(#e3e7eb,#262d35);--soft:light-dark(#f4f6f8,#171c22);
+--y:#ffd84a;--hero:light-dark(#ffd84a,#1a1f25);--heroInk:light-dark(#101418,#eef1f4);--heroMute:light-dark(#3b3410,#b8c0c8);
+--chip:light-dark(#101418,#ffd84a);--chipInk:light-dark(#ffffff,#101418);
+--f:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html[lang=ar]{--f:"IBM Plex Sans Arabic",Manrope,Tahoma,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip}
+html[lang=ar] body{font-size:17px;line-height:1.75}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,88px)}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:800}
+html[lang=ar] :is(h1,h2,h3){line-height:1.3;font-weight:700}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:28px}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 14px;max-width:68ch}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+nav{position:sticky;top:0;z-index:5;background:var(--hero);color:var(--heroInk);border-bottom:1px solid color-mix(in srgb,var(--heroInk) 14%,transparent)}
+nav .wrap{display:flex;align-items:center;gap:12px 20px;min-height:60px;flex-wrap:wrap}
+nav .me{font-weight:800;text-decoration:none;margin-inline-end:auto;font-size:17px}
+nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+nav .links a:hover,nav .links a:focus-visible{background:color-mix(in srgb,var(--heroInk) 10%,transparent)}
+#lang{font:700 15px/1 var(--f);min-height:44px;min-width:72px;padding:0 14px;border-radius:10px;border:2px solid var(--heroInk);background:transparent;color:var(--heroInk);cursor:pointer}
+#lang:hover{background:var(--heroInk);color:var(--hero)}
+@media(max-width:760px){nav .wrap{padding-block:6px}nav .links{order:3;width:100%;margin-inline:-12px}}
+
+.hero{background:var(--hero);color:var(--heroInk)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(36px,6vw,80px)}
+.hero h1{font-size:clamp(38px,5.4vw,60px)}
+.hero .role{font-size:clamp(20px,2.2vw,26px);font-weight:700;margin:14px 0 18px}
+.hero p{color:var(--heroMute);font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px;border:2px solid var(--heroInk)}
+.btn.main{background:var(--heroInk);color:var(--hero)}
+.btn:focus-visible,a:focus-visible,#lang:focus-visible{outline:3px solid var(--chip);outline-offset:2px}
+.btn svg{width:18px;height:18px;flex:none}
+.pic{position:relative;max-width:420px;justify-self:center;width:100%}
+.pic img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;border:4px solid var(--heroInk);box-shadow:14px 14px 0 color-mix(in srgb,var(--heroInk) 85%,transparent)}
+html[dir=rtl] .pic img{box-shadow:-14px 14px 0 color-mix(in srgb,var(--heroInk) 85%,transparent)}
+.badge{position:absolute;inset-inline-start:-18px;bottom:28px;display:flex;align-items:center;gap:10px;background:var(--bg);color:var(--ink);padding:10px 14px;border-radius:12px;border:2px solid var(--heroInk);font-weight:700;font-size:14px;box-shadow:0 6px 0 color-mix(in srgb,var(--heroInk) 25%,transparent)}
+.badge i{width:26px;height:26px;border-radius:50%;background:var(--y);border:2px solid #101418;display:grid;place-items:center;flex:none}
+.badge small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.pic{max-width:320px;order:-1}.badge{inset-inline-start:-8px}}
+
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.fig{padding:28px 20px 26px;border-inline-start:1px solid var(--line)}
+.fig:first-child{border-inline-start:0;padding-inline-start:0}
+.fig b{display:block;font-size:clamp(32px,4vw,46px);font-weight:800;line-height:1;font-family:Manrope,sans-serif}
+.fig span{display:block;color:var(--mute);font-size:15px;margin-top:10px}
+.fig.key b{background:var(--y);color:#101418;display:inline-block;padding:2px 10px;border-radius:6px}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(3){border-inline-start:0;padding-inline-start:0}.fig:nth-child(n+3){border-top:1px solid var(--line)}}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.about ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.about li{padding:16px 18px;background:var(--soft);border-radius:12px}
+.about li strong{display:block;margin-bottom:2px}
+.lead{font-size:clamp(19px,1.8vw,22px);font-weight:600;line-height:1.5}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+
+.soft{background:var(--soft)}
+.job{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.job .meta h3{font-size:22px}
+.job .meta p{color:var(--mute);margin:6px 0 0}
+.when{display:inline-block;margin-top:14px;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--chip);color:var(--chipInk)}
+.art{display:block;width:100%;height:auto;margin-top:28px}
+.area{padding:22px 0;border-top:1px solid var(--line)}
+.area:first-child{border-top:0;padding-top:0}
+.area h3{margin-bottom:12px}
+.area ul{margin:0;padding-inline-start:20px;display:grid;gap:10px}
+.area li{max-width:72ch}
+.area li::marker{color:var(--mute)}
+@media(max-width:820px){.job{grid-template-columns:minmax(0,1fr)}.art{max-width:380px}}
+
+.nets{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.nets span,.tags span{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.sk{padding:22px;border:1px solid var(--line);border-radius:14px}
+.sk h3{margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+
+.projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pj{padding:26px;border-radius:16px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.pj.top{grid-column:1/-1;background:var(--y);color:#101418;border-color:#101418;border-width:2px}
+.pj.top p,.pj.top .k{color:#3b3410}
+.pj.top .tags span{background:#fff;border-color:#101418;color:#101418}
+.pj h3{font-size:21px}
+.pj .k{font-size:14px;font-weight:700;color:var(--mute)}
+.pj p{margin:0;color:var(--mute)}
+.pj .tags{margin-top:auto;padding-top:8px}
+@media(max-width:760px){.projs{grid-template-columns:minmax(0,1fr)}}
+
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.edu > div{padding:22px;border-radius:14px;background:var(--soft)}
+.edu h3{margin-bottom:12px}
+.edu ul{margin:0;padding-inline-start:18px;display:grid;gap:8px}
+.edu .big{font-size:22px;font-weight:800;line-height:1.3}
+@media(max-width:900px){.edu{grid-template-columns:minmax(0,1fr)}}
+
+.contact{background:var(--hero);color:var(--heroInk)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end}
+.contact p{color:var(--heroMute)}
+.clist{display:grid;gap:10px}
+.clist a{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 18px;border-radius:12px;background:color-mix(in srgb,var(--heroInk) 8%,transparent);text-decoration:none;font-weight:700;overflow-wrap:anywhere}
+.clist a:hover{background:color-mix(in srgb,var(--heroInk) 14%,transparent)}
+.clist svg{width:22px;height:22px;flex:none}
+.clist small{display:block;font-weight:500;color:var(--heroMute);font-size:14px}
+@media(max-width:820px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{padding:22px 0;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="#top" data-i="name">Ismail Elhariri</a>
+    <div class="links">
+      <a href="#about" data-i="n1">About</a><a href="#experience" data-i="n2">Experience</a><a href="#skills" data-i="n3">Skills</a><a href="#projects" data-i="n4">Projects</a><a href="#education" data-i="n5">Education</a><a href="#contact" data-i="n6">Contact</a>
+    </div>
+    <button id="lang" type="button" aria-label="اقرأ الموقع بالعربي" lang="ar">عربي</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1 data-i="full">Ismail Sameh Elhariri</h1>
+      <div class="role" data-i="role">AI &amp; Automation Engineer</div>
+      <p data-i="h1">I build and run daily automation for the payments industry: card network reconciliation, central bank regulatory reporting and back-office workflows, using RPA, n8n and a self-hosted LLM.</p>
+      <p data-i="h2">Based in Egypt. Focused on results you can audit: input checks, control totals and fixing problems at the root cause.</p>
+      <div class="cta">
+        <a class="btn main" href="#contact" data-i="touch">Get in touch</a>
+        <a class="btn" href="https://linkedin.com/in/ismail-elhariri" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.4V21h-4v-5.9c0-1.4 0-3.2-1.95-3.2S12.8 13.4 12.8 15V21H9z"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/ismailsameh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+      </div>
+    </div>
+    <div class="pic">
+      <img src="photo.jpg" width="560" height="700" alt="Portrait of Ismail Sameh Elhariri" id="photo">
+      <div class="badge"><i><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7l3 3 5-6" stroke="#101418" stroke-width="2.4" fill="none"/></svg></i><span><span data-i="b1">RPA · n8n · LLM</span><small data-i="b2">Payments automation</small></span></div>
+    </div>
+  </div>
+</header>
+
+<section aria-label="Key figures">
+  <div class="wrap figs">
+    <div class="fig key"><b>19,000+</b><span data-i="f1">transactions in one daily file, matched by a reconciliation bot I built</span></div>
+    <div class="fig"><b>7</b><span data-i="f2">payment networks covered by my reconciliation work</span></div>
+    <div class="fig"><b>6</b><span data-i="f3">central bank reports generated by one process, built in RPA and n8n</span></div>
+    <div class="fig"><b>3</b><span data-i="f4">institutions served from one shared reporting codebase</span></div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2 data-i="n1">About</h2>
+      <p class="lead" data-i="a0">I combine a degree in Artificial Intelligence with automation skills I learned on the job, in a field where numbers have to be right every day.</p>
+      <p data-i="a1">At Arab Financial Services I work with the Settlement &amp; Reconciliation team, building, adapting and maintaining production automation for payment reconciliation, regulatory reporting and HR workflows, for acquiring and issuing clients in Egypt and the Gulf.</p>
+      <p data-i="a2">I learned RPA and n8n at work, and I've built the same central bank reporting process on both platforms. I also use LLMs in practice, including document data extraction with a self-hosted model.</p>
+    </div>
+    <ul>
+      <li><strong data-i="k1">Reliability first</strong><span data-i="k1d">Root-cause fixes, control-total checks and data guards added after real incidents.</span></li>
+      <li><strong data-i="k2">Payments domain</strong><span data-i="k2d">Reconciliation across Visa, MasterCard, JCB, UPI, OMANNET, Diners Club and MEEZA.</span></li>
+      <li><strong data-i="k3">Practical AI</strong><span data-i="k3d">LLM-based invoice extraction with prompt design, output validation and audit logging.</span></li>
+      <li><strong data-i="k4">Two platforms</strong><span data-i="k4d">The same regulatory reporting process delivered in both RPA and n8n.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band soft" id="experience">
+  <div class="wrap">
+    <h2 data-i="n2">Experience</h2>
+    <div class="job">
+      <div class="meta">
+        <h3 data-i="jt">Automation &amp; Integration Engineer</h3>
+        <p><span data-i="jc">Arab Financial Services (AFS), Egypt</span><br><span data-i="jtm">Settlement &amp; Reconciliation team</span></p>
+        <span class="when" data-i="jd">Sep 2025 – Present</span>
+        <svg class="art" viewBox="0 0 560 300" role="img" aria-label="Files flow through an automation engine and come out as a matched report">
+          <ellipse cx="280" cy="282" rx="250" ry="14" fill="currentColor" opacity=".08"/>
+          <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M150 90 C200 90 200 140 238 140"/><path d="M150 200 C200 200 200 160 238 160"/><path d="M352 150 C390 150 390 140 412 140"/></g>
+          <g transform="translate(26 30)"><rect width="120" height="110" rx="10" fill="#fff" stroke="#101418" stroke-width="3"/><rect x="14" y="16" width="56" height="10" rx="3" fill="#101418"/><g fill="#101418" opacity=".3"><rect x="14" y="40" width="92" height="6" rx="3"/><rect x="14" y="54" width="80" height="6" rx="3"/><rect x="14" y="68" width="92" height="6" rx="3"/></g><rect x="14" y="84" width="40" height="12" rx="3" fill="#ffd84a" stroke="#101418" stroke-width="2"/></g>
+          <g transform="translate(26 154)"><rect width="120" height="110" rx="10" fill="#fff" stroke="#101418" stroke-width="3"/><text x="14" y="30" font-size="14" font-weight="800" fill="#101418" font-family="Manrope,sans-serif">INVOICE</text><g fill="#101418" opacity=".3"><rect x="14" y="44" width="60" height="6" rx="3"/><rect x="14" y="58" width="44" height="6" rx="3"/><rect x="14" y="76" width="92" height="6" rx="3"/></g><rect x="64" y="88" width="44" height="12" rx="3" fill="#101418"/></g>
+          <g transform="translate(238 70)"><rect width="114" height="150" rx="18" fill="#1f262e"/><rect x="20" y="20" width="74" height="44" rx="12" fill="#ffd84a"/><circle cx="42" cy="42" r="7" fill="#101418"/><circle cx="72" cy="42" r="7" fill="#101418"/><g stroke="#ffd84a" stroke-width="2.5" fill="none"><path d="M30 96 H57 L84 84 M57 96 L84 110 M84 84 V126 H57"/></g><g fill="#2a323b" stroke="#ffd84a" stroke-width="2.5"><rect x="18" y="88" width="16" height="16" rx="4"/><rect x="50" y="88" width="16" height="16" rx="4"/><rect x="77" y="76" width="16" height="16" rx="4"/><rect x="77" y="102" width="16" height="16" rx="4"/><rect x="50" y="118" width="16" height="16" rx="4"/></g></g>
+          <g transform="translate(412 50)"><rect width="128" height="190" rx="12" fill="#fff" stroke="#101418" stroke-width="3"/><path d="M0 12a12 12 0 0 1 12-12h104a12 12 0 0 1 12 12v22H0z" fill="#101418"/><text x="14" y="23" font-size="12" font-weight="800" fill="#ffd84a" font-family="Manrope,sans-serif">MATCHED</text><g transform="translate(0 50)"><circle cx="20" cy="6" r="8" fill="#ffd84a" stroke="#101418" stroke-width="2"/><rect x="36" y="3" width="76" height="6" rx="3" fill="#101418" opacity=".3"/></g><g transform="translate(0 78)"><circle cx="20" cy="6" r="8" fill="#ffd84a" stroke="#101418" stroke-width="2"/><rect x="36" y="3" width="64" height="6" rx="3" fill="#101418" opacity=".3"/></g><g transform="translate(0 106)"><circle cx="20" cy="6" r="8" fill="#ffd84a" stroke="#101418" stroke-width="2"/><rect x="36" y="3" width="70" height="6" rx="3" fill="#101418" opacity=".3"/></g><g transform="translate(0 134)"><circle cx="20" cy="6" r="8" fill="#fff" stroke="#101418" stroke-width="2"/><rect x="36" y="3" width="56" height="6" rx="3" fill="#101418" opacity=".3"/></g><rect x="88" y="164" width="26" height="14" rx="4" fill="#101418"/></g>
+        </svg>
+      </div>
+      <div id="areas"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2 data-i="n3">Skills</h2>
+    <div class="skills" id="skillgrid"></div>
+  </div>
+</section>
+
+<section class="band soft" id="projects">
+  <div class="wrap">
+    <h2 data-i="pjh">Featured projects</h2>
+    <div class="projs" id="projs"></div>
+  </div>
+</section>
+
+<section class="band" id="education">
+  <div class="wrap">
+    <h2 data-i="eh">Education &amp; certifications</h2>
+    <div class="edu">
+      <div>
+        <h3 data-i="e1">Education</h3>
+        <div class="big" data-i="deg">Bachelor's Degree in Artificial Intelligence</div>
+        <p style="margin-top:8px" data-i="uni">Arab Open University, Egypt · 2025</p>
+      </div>
+      <div>
+        <h3 data-i="e2">Certifications</h3>
+        <ul>
+          <li class="ltr" dir="ltr">IBM Python for Data Science, AI &amp; Development</li>
+          <li class="ltr" dir="ltr">IBM Machine Learning Professional Certificate</li>
+          <li><span class="ltr" dir="ltr">AWS Cloud Practitioner Essentials</span> <span data-i="prog">(in progress)</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i="e3">Languages</h3>
+        <ul>
+          <li data-i="l1">Arabic: native</li>
+          <li data-i="l2">English: upper-intermediate (B2), currently taking a course at the British Council</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2 data-i="ch">Let's talk</h2>
+      <p data-i="cp">I'm open to roles in AI, RPA and data automation. The fastest way to reach me is by email or LinkedIn.</p>
+    </div>
+    <div class="clist">
+      <a href="mailto:esmailelhariri272@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><span class="ltr" dir="ltr">esmailelhariri272@gmail.com</span><small data-i="c1">Email</small></span></a>
+      <a href="https://linkedin.com/in/ismail-elhariri" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.4V21h-4v-5.9c0-1.4 0-3.2-1.95-3.2S12.8 13.4 12.8 15V21H9z"/></svg><span><span class="ltr" dir="ltr">linkedin.com/in/ismail-elhariri</span><small>LinkedIn</small></span></a>
+      <a href="https://github.com/ismailsameh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg><span><span class="ltr" dir="ltr">github.com/ismailsameh</span><small>GitHub</small></span></a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>©</span> <span id="yr">2026</span> <span data-i="foot">Ismail Sameh Elhariri · AI &amp; Automation Engineer · Egypt</span></div></footer>
+
+<script>
+{
+const AR={
+ name:"إسماعيل الحريري",n1:"نبذة عني",n2:"الخبرة",n3:"المهارات",n4:"المشاريع",n5:"التعليم",n6:"تواصل",
+ full:"إسماعيل سامح الحريري",role:"مهندس AI و Automation",
+ h1:"أبني وأشغّل automation يومي في مجال المدفوعات: تسوية شبكات الكروت (reconciliation)، وتقارير البنك المركزي الرقابية، وعمليات الـ back-office، باستخدام RPA و n8n و LLM مستضاف داخليًا.",
+ h2:"مقيم في مصر. تركيزي على نتائج يمكن مراجعتها: فحص المدخلات، والـ control totals، وحل المشاكل من جذورها.",
+ touch:"تواصل معي",b1:"RPA · n8n · LLM",b2:"أتمتة المدفوعات",
+ f1:"معاملة في ملف يومي واحد، يطابقها bot تسوية بنيته",f2:"شبكات دفع يغطيها شغلي في التسوية",f3:"تقارير للبنك المركزي من عملية واحدة، بنيتها على RPA و n8n",f4:"مؤسسات تخدمها قاعدة كود واحدة مشتركة للتقارير",
+ a0:"أجمع بين شهادة في الذكاء الاصطناعي ومهارات automation اتعلمتها في الشغل، في مجال لازم الأرقام فيه تكون صح كل يوم.",
+ a1:"أعمل في Arab Financial Services مع فريق Settlement & Reconciliation، وأبني وأطوّر وأتابع automation شغال في الـ production لتسوية المدفوعات والتقارير الرقابية وعمليات الـ HR، لعملاء acquiring و issuing في مصر والخليج.",
+ a2:"اتعلمت RPA و n8n في الشغل، وبنيت نفس عملية تقارير البنك المركزي على المنصتين. وبستخدم الـ LLMs عمليًا، ومنها استخراج البيانات من المستندات بموديل مستضاف داخليًا.",
+ k1:"الاعتمادية أولًا",k1d:"حلول للسبب الجذري، وفحص الـ control totals، وحمايات للبيانات اتضافت بعد مشاكل حقيقية.",
+ k2:"خبرة في المدفوعات",k2d:"تسوية عبر Visa و MasterCard و JCB و UPI و OMANNET و Diners Club و MEEZA.",
+ k3:"AI عملي",k3d:"استخراج بيانات الفواتير بالـ LLM، مع تصميم الـ prompts والتحقق من النتائج والـ audit logging.",
+ k4:"منصتين",k4d:"نفس عملية التقارير الرقابية متنفذة على RPA و n8n.",
+ jt:"Automation & Integration Engineer",jc:"Arab Financial Services (AFS)، مصر",jtm:"فريق Settlement & Reconciliation",jd:"سبتمبر 2025 – حتى الآن",
+ pjh:"أبرز المشاريع",eh:"التعليم والشهادات",e1:"التعليم",deg:"بكالوريوس الذكاء الاصطناعي",uni:"الجامعة العربية المفتوحة، مصر · 2025",
+ e2:"الشهادات",prog:"(جاري)",e3:"اللغات",l1:"العربية: اللغة الأم",l2:"الإنجليزية: فوق المتوسط (B2)، وبدرس حاليًا كورس في British Council",
+ ch:"خلينا نتكلم",cp:"متاح لفرص في الـ AI والـ RPA وأتمتة البيانات. أسرع طريقة توصلّي بيها هي الإيميل أو LinkedIn.",c1:"الإيميل",
+ foot:"إسماعيل سامح الحريري · مهندس AI و Automation · مصر"
+};
+const areas=[
+ {t:["Payment reconciliation (RPA)","تسوية المدفوعات (RPA)"],nets:["Visa","MasterCard","JCB","UPI","OMANNET","Diners Club","MEEZA"],items:[
+  ["Initiated and built a daily MEEZA card network reconciliation bot for an Egyptian acquiring client. It matches the network extract against switch POS data by RRN and auth code across several days, with 19,000+ transactions in one daily file. It passed business validation and runs in production.","بادرت ببناء bot يومي لتسوية شبكة MEEZA لعميل acquiring مصري. بيطابق ملف الشبكة مع بيانات الـ POS من الـ switch بالـ RRN والـ auth code على مدار أكتر من يوم، وفيه أكتر من 19,000 معاملة في الملف اليومي الواحد. عدّى الـ business validation وشغال في الـ production."],
+  ["Designed carry-forward of unmatched records, automatic catch-up of missed days, and a guard that blocks false “Not in MEEZA” results when history is missing, added after a real data incident.","صممت ترحيل السجلات غير المتطابقة، واستكمال الأيام الفايتة تلقائيًا، وحماية بتمنع نتائج “Not in MEEZA” الغلط لما التاريخ يكون ناقص، واتضافت بعد مشكلة بيانات حقيقية."],
+  ["Stabilized a daily card issuing reconciliation bot (Visa settlement vs card-system activity) for a Bahraini issuing client. Traced 5 root causes of silent wrong outputs and fixed them, including a download race, number-format errors and a multi-currency parsing bug.","ثبّت bot يومي لتسوية الـ card issuing (Visa settlement مقابل حركة نظام الكروت) لعميل issuing بحريني. تتبعت 5 أسباب جذرية لنتائج غلط كانت بتطلع من غير أي error وصلحتها، منها download race وأخطاء في صيغة الأرقام وbug في قراءة العملات المتعددة."],
+  ["Added a control-total check against Visa VSS-110 for all 12 card reporting IDs that stops the run on any mismatch.","أضفت فحص control total مقابل Visa VSS-110 لكل الـ 12 card reporting ID، بيوقف التشغيل عند أي اختلاف."],
+  ["Adapted an outgoing reconciliation bot for UAE settlement reporting (Visa, MasterCard, JCB, UPI) and then for a second acquiring client. Both versions are in production and run daily.","طوّعت bot تسوية لتقارير الـ settlement في الإمارات (Visa و MasterCard و JCB و UPI)، وبعدها لعميل acquiring تاني. النسختين شغالين في الـ production يوميًا."],
+  ["Developed a UPI transaction reconciliation bot covering multiple payment networks with configurable per-network templates, running on a daily schedule.","طورت bot لتسوية معاملات UPI بيغطي أكتر من شبكة دفع، بقوالب قابلة للضبط لكل شبكة، وشغال على جدول يومي."]]},
+ {t:["Regulatory reporting","التقارير الرقابية"],items:[
+  ["Built a Central Bank of Bahrain (CBB) POS regulatory reporting process in both RPA and n8n, generating 6 required reports from weekly transaction data.","بنيت عملية تقارير الـ POS الرقابية لمصرف البحرين المركزي (CBB) على RPA و n8n، وبتطلّع 6 تقارير مطلوبة من بيانات المعاملات الأسبوعية."],
+  ["Reworked an RPA bot for CBB POS weekly and monthly reporting that serves 3 institutions from one shared codebase, with input validation, a cross-institution duplicate check and reconciliation warnings.","أعدت بناء RPA bot لتقارير CBB POS الأسبوعية والشهرية، بيخدم 3 مؤسسات من قاعدة كود واحدة، مع فحص المدخلات وكشف التكرار بين المؤسسات وتحذيرات للتسوية."]]},
+ {t:["AI & workflow automation (n8n)","الـ AI وأتمتة الـ workflows (n8n)"],items:[
+  ["Built an n8n invoice pipeline that reads PDF invoices from a shared Outlook mailbox and uses a self-hosted LLM (llama.cpp, gpt-oss-20b) to extract 6 fields into Excel, with prompt design, output validation, deduplication and audit logging.","بنيت pipeline على n8n بيقرا فواتير PDF من صندوق Outlook مشترك، وبيستخدم LLM مستضاف داخليًا (llama.cpp, gpt-oss-20b) لاستخراج 6 حقول في Excel، مع تصميم الـ prompts والتحقق من النتائج ومنع التكرار والـ audit logging."],
+  ["Encoded strict business rules: 3-decimal currencies (BHD, OMR, KWD), extraction only from tax-invoice pages, cross-file duplicate detection and a circuit breaker that sends failures to manual review.","طبّقت قواعد business صارمة: عملات بـ 3 خانات عشرية (BHD, OMR, KWD)، والاستخراج من صفحات الفاتورة الضريبية بس، وكشف التكرار بين الملفات، و circuit breaker بيحوّل الحالات الفاشلة للمراجعة اليدوية."],
+  ["Initiated and deployed an n8n workflow for HR leave tracking that turns leave requests and manager approvals from email threads into a structured Excel log, now used by HR.","بادرت ونفذت workflow على n8n لمتابعة الإجازات، بيحوّل طلبات الإجازة وموافقات المديرين من الإيميلات لسجل Excel منظم، والـ HR بيستخدمه حاليًا."],
+  ["Designed a proof of concept that translates batch job orchestration into a fan-out/fan-in n8n workflow (8 parallel jobs across 2 streams).","صممت proof of concept بيحوّل تنظيم الـ batch jobs لـ workflow على n8n بأسلوب fan-out/fan-in (8 jobs بالتوازي على مسارين)."]]}
+];
+const skills=[
+ [["Automation & integration","الأتمتة والتكامل"],["n8n","RPA",["Error handling & retry logic","معالجة الأخطاء وإعادة المحاولة"],["Batch job scheduling","جدولة الـ batch jobs"],["Email & Excel automation","أتمتة الإيميل و Excel"],"Docker","Linux"]],
+ [["AI / LLM","AI / LLM"],[["LLM integration","دمج الـ LLM"],"Prompt engineering",["Self-hosted models (llama.cpp)","موديلات مستضافة داخليًا (llama.cpp)"],["Document data extraction","استخراج البيانات من المستندات"],"Machine learning","Computer vision"]],
+ [["Programming & data","البرمجة والبيانات"],["Python","SQL","JavaScript","JSON",["Data extraction & transformation","استخراج وتحويل البيانات"]]],
+ [["Fintech domain","مجال الـ Fintech"],[["Financial reconciliation","التسوية المالية"],["Settlement reporting","تقارير الـ settlement"],["Regulatory reporting (CBB)","التقارير الرقابية (CBB)"],["Card acquiring & issuing","Card acquiring و issuing"],["Payment networks","شبكات الدفع"],["Invoice processing","معالجة الفواتير"]]]
+];
+const projs=[
+ {top:1,k:["AI · n8n + self-hosted LLM","AI · n8n + LLM مستضاف داخليًا"],t:["Invoice data extraction with an LLM","استخراج بيانات الفواتير بالـ LLM"],d:["Reads PDF invoices from a shared mailbox and extracts 6 fields into Excel with a self-hosted model. Prompt design, output validation, deduplication, audit logging, and a circuit breaker that sends failures to manual review instead of retrying.","بيقرا فواتير PDF من صندوق بريد مشترك ويستخرج 6 حقول في Excel بموديل مستضاف داخليًا. فيه تصميم prompts، وتحقق من النتائج، ومنع تكرار، و audit logging، و circuit breaker بيحوّل الحالات الفاشلة للمراجعة اليدوية بدل إعادة المحاولة."],tg:["n8n","llama.cpp","gpt-oss-20b","Prompt engineering"]},
+ {k:["RPA · Payments","RPA · مدفوعات"],t:["MEEZA card network reconciliation","تسوية شبكة MEEZA"],d:["Daily matching of 19,000+ transactions against switch data across several days, with carry-forward, catch-up of missed days and a guard against false results.","مطابقة يومية لأكتر من 19,000 معاملة مع بيانات الـ switch على مدار أكتر من يوم، مع ترحيل غير المتطابق واستكمال الأيام الفايتة وحماية من النتائج الغلط."],tg:["RPA","Reconciliation","Data guards"]},
+ {k:["RPA + n8n · Regulatory","RPA + n8n · رقابي"],t:["Central bank POS reporting","تقارير الـ POS للبنك المركزي"],d:["One process built on two platforms that generates 6 CBB reports from weekly transaction data, plus a shared codebase that serves 3 institutions.","عملية واحدة على منصتين بتطلّع 6 تقارير لـ CBB من بيانات المعاملات الأسبوعية، وقاعدة كود مشتركة بتخدم 3 مؤسسات."],tg:["RPA","n8n","Validation"]},
+ {k:["Graduation project · B+","مشروع التخرج · B+"],t:["AI virtual mouse using hand gestures","AI virtual mouse بحركات اليد"],d:["Controls the mouse with hand gestures using computer vision.","التحكم في الماوس بحركات اليد باستخدام الـ computer vision."],tg:["Computer vision","Python"]},
+ {k:["Machine learning","Machine learning"],t:["Churn prediction & song clustering","توقع الـ churn وتجميع الأغاني"],d:["A supervised model that predicts customer churn, and an unsupervised clustering of songs by audio features for playlist generation.","موديل supervised بيتوقع خروج العملاء، و clustering غير supervised للأغاني حسب خصائص الصوت لعمل playlists."],tg:["Supervised","Unsupervised","Python"]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pick=(v,i)=>Array.isArray(v)?v[i]:v;
+const els=[...document.querySelectorAll('[data-i]')];
+const EN={};els.forEach(e=>EN[e.dataset.i]=e.textContent);
+const tags=(a,i)=>`<div class="tags">${a.map(x=>`<span>${esc(pick(x,i))}</span>`).join('')}</div>`;
+const btn=document.getElementById('lang');
+function render(lang){
+ const i=lang==='ar'?1:0,D=i?AR:EN,h=document.documentElement;
+ h.lang=lang;h.dir=i?'rtl':'ltr';
+ els.forEach(e=>{const v=D[e.dataset.i];if(v!=null)e.textContent=v});
+ document.title=i?'إسماعيل الحريري':'Ismail Elhariri portfolio';
+ btn.textContent=i?'English':'عربي';btn.lang=i?'en':'ar';
+ btn.setAttribute('aria-label',i?'Read the site in English':'اقرأ الموقع بالعربي');
+ document.getElementById('photo').alt=i?'صورة إسماعيل سامح الحريري':'Portrait of Ismail Sameh Elhariri';
+ document.getElementById('areas').innerHTML=areas.map(a=>`<div class="area"><h3>${esc(a.t[i])}</h3>${a.nets?`<div class="nets">${a.nets.map(n=>`<span>${esc(n)}</span>`).join('')}</div>`:''}<ul>${a.items.map(x=>`<li>${esc(x[i])}</li>`).join('')}</ul></div>`).join('');
+ document.getElementById('skillgrid').innerHTML=skills.map(([t,l])=>`<div class="sk"><h3>${esc(t[i])}</h3>${tags(l,i)}</div>`).join('');
+ document.getElementById('projs').innerHTML=projs.map(p=>`<div class="pj${p.top?' top':''}"><span class="k">${esc(p.k[i])}</span><h3>${esc(p.t[i])}</h3><p>${esc(p.d[i])}</p>${tags(p.tg,i)}</div>`).join('');
+ try{localStorage.setItem('lang',lang)}catch(e){}
+}
+btn.addEventListener('click',()=>render(document.documentElement.lang==='ar'?'en':'ar'));
+let start='en';
+try{start=localStorage.getItem('lang')||((navigator.language||'').startsWith('ar')?'ar':'en')}catch(e){}
+if(location.hash==='#ar')start='ar';
+render(start);
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
